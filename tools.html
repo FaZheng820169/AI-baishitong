@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <meta name="theme-color" content="#4F46E5">
+    <meta name="description" content="AI工具库 - 精选500+AI工具推荐">
+    <title>AI工具库 - AI百事通</title>
+</head>
+<body>
+    <nav class="huawei-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 16s6-5 6-10a6 6 0 0 0-12 0c0 5 6 10 6 10"/><path d="M9 12l2 2 4-4"/></svg></div><span>AI百事通</span></a>
+            <div class="nav-menu">
+                <a href="index.html" class="menu-item">首页</a>
+                <a href="knowledge.html" class="menu-item">AI知识</a>
+                <a href="tools.html" class="menu-item active">AI工具</a>
+                <a href="news.html" class="menu-item">AI资源</a>
+                <a href="models.html" class="menu-item">AI模型</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-primary">登录</button>
+                <button class="theme-btn" id="themeToggle"><i class="fas fa-moon"></i></button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+    <section class="page-hero">
+        <div class="hero-bg-hex"></div>
+        <div class="page-hero-bg"><img src="https://images.unsplash.com/photo-1677442136019-98a5891a9d76?w=1920&q=80" alt="AI Tools"><div class="page-hero-overlay"></div></div>
+        <div class="page-hero-content"><h1>AI工具库</h1><p>精选优质AI工具，覆盖文本、图像、代码、音频、视频全场景</p></div>
+    </section>
+    <main class="page-main">
+        <div class="page-container tools-layout">
+            <aside class="tools-sidebar">
+                <div class="sidebar-header"><h3>工具分类</h3><span class="tool-count">53个工具</span></div>
+                <div class="category-list">
+                    <button class="category-item active" data-category="all"><i class="fas fa-star"></i><span>全部工具</span></button>
+                    <button class="category-item" data-category="text"><i class="fas fa-file-text"></i><span>文本生成</span></button>
+                    <button class="category-item" data-category="image"><i class="fas fa-image"></i><span>图像创作</span></button>
+                    <button class="category-item" data-category="code"><i class="fas fa-code"></i><span>代码辅助</span></button>
+                    <button class="category-item" data-category="audio"><i class="fas fa-headphones"></i><span>音频处理</span></button>
+                    <button class="category-item" data-category="video"><i class="fas fa-video"></i><span>视频制作</span></button>
+                    <button class="category-item" data-category="productivity"><i class="fas fa-rocket"></i><span>效率工具</span></button>
+                    <button class="category-item" data-category="design"><i class="fas fa-palette"></i><span>设计工具</span></button>
+                    <button class="category-item" data-category="chatbot"><i class="fas fa-robot"></i><span>智能对话</span></button>
+                    <button class="category-item" data-category="data"><i class="fas fa-chart-bar"></i><span>数据分析</span></button>
+                    <button class="category-item" data-category="marketing"><i class="fas fa-bullhorn"></i><span>营销工具</span></button>
+                </div>
+                <div class="sidebar-section"><h4>筛选条件</h4>
+                    <div class="filter-options">
+                        <label class="filter-item"><input type="checkbox" name="free" checked><span>免费工具</span></label>
+                        <label class="filter-item"><input type="checkbox" name="ai"><span>AI驱动</span></label>
+                        <label class="filter-item"><input type="checkbox" name="popular"><span>热门推荐</span></label>
+                    </div>
+                </div>
+            </aside>
+            <div class="tools-content">
+                <div class="tools-header">
+                    <div class="search-box"><i class="fas fa-search"></i><input type="text" id="toolSearch" placeholder="搜索工具..."></div>
+                    <div class="header-actions"><select id="sortBy"><option value="popular">热门排序</option><option value="newest">最新发布</option><option value="rating">评分最高</option></select></div>
+                </div>
+                <div class="tools-stats"><span>共 <strong id="toolCount">82</strong> 个工具</span></div>
+                <div class="tools-grid-page" id="toolsGrid"></div>
+                <div class="pagination" id="pagination"></div>
+            </div>
+        </div>
+    </main>
+    <footer class="huawei-footer site-footer"><div class="footer-container"><div class="footer-logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 16s6-5 6-10a6 6 0 0 0-12 0c0 5 6 10 6 10"/><path d="M9 12l2 2 4-4"/></svg><span>AI百事通</span></div><p class="footer-text">© 2026 AI百事通. 探索人工智能的无限可能.</p></div></footer>
+    <script src="scripts/tools-database.js" defer></script>
+    <script src="scripts/core.js" defer></script>
+    <script src="scripts/tools-app.js" defer></script>
+    <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+<div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+<div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-links">
+        <a href="index.html"><i class="fas fa-home"></i><span>首页</span></a>
+        <a href="knowledge.html"><i class="fas fa-book-open"></i><span>AI知识</span></a>
+        <a href="tools.html"><i class="fas fa-tools"></i><span>AI工具</span></a>
+        <a href="news.html"><i class="fas fa-newspaper"></i><span>AI资源</span></a>
+        <a href="models.html"><i class="fas fa-brain"></i><span>AI模型</span></a>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI知识库 — 从数学基础到前沿应用，系统学习人工智能">
+    <title>AI知识库 - AI百事通</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <meta name="theme-color" content="#4F46E5">
+</head>
+<body>
+    <nav class="huawei-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 16s6-5 6-10a6 6 0 0 0-12 0c0 5 6 10 6 10"/><path d="M9 12l2 2 4-4"/></svg></div><span>AI百事通</span></a>
+            <div class="nav-menu">
+                <a href="index.html" class="menu-item">首页</a>
+                <a href="knowledge.html" class="menu-item active">AI知识</a>
+                <a href="tools.html" class="menu-item">AI工具</a>
+                <a href="news.html" class="menu-item">AI资源</a>
+                <a href="models.html" class="menu-item">AI模型</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-primary">登录</button>
+                <button class="theme-btn" id="themeToggle"><i class="fas fa-moon"></i></button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-hero knowledge-hero">
+        <div class="hero-bg-hex"></div>
+        <div class="page-hero-bg"><img src="https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=1920&q=80" alt=""><div class="page-hero-overlay"></div></div>
+        <div class="page-hero-content">
+            <h1>学习中心</h1>
+            <p>11 章系统课程，从 AI 基础概念到前沿应用开发</p>
+        </div>
+    </section>
+
+    <main class="knowledge-main">
+        <aside class="knowledge-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title-row">
+                    <h2 class="sidebar-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        目录
+                    </h2>
+                </div>
+            </div>
+            <div class="nav-home" data-level="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>概览</span></div>
+            <div class="nav-tree-container"></div>
+        </aside>
+
+        <article class="knowledge-content">
+            <div class="content-toolbar">
+                <button class="sidebar-toggle-btn" id="sidebarToggle" title="收起侧栏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 6 9 12 15 18"/></svg></button>
+            </div>
+            <div class="content-header"><h2 id="contentTitle">AI知识库</h2><p id="contentDesc">选择左侧目录开始学习</p></div>
+            <div class="content-detail" id="contentDetail"></div>
+        </article>
+
+        <aside class="toc-sidebar" id="tocSidebar">
+            <h4 class="toc-title">本页内容</h4>
+            <nav class="toc-nav" id="tocNav"></nav>
+        </aside>
+    </main>
+
+    <footer class="huawei-footer site-footer">
+        <div class="footer-container"><div class="footer-logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 16s6-5 6-10a6 6 0 0 0-12 0c0 5 6 10 6 10"/><path d="M9 12l2 2 4-4"/></svg><span>AI百事通</span></div><p class="footer-text">© 2026 AI百事通. 探索人工智能的无限可能.</p></div>
+    </footer>
+
+    <script src="knowledge/utils/DOMUtils.js"></script>
+    <script src="knowledge/data/NavigationData.js"></script>
+    <script src="knowledge/data/KnowledgeData.js"></script>
+    <script src="knowledge/services/ContentService.js"></script>
+    <script src="knowledge/services/ThemeService.js"></script>
+    <script src="knowledge/components/NavigationComponent.js"></script>
+    <script src="knowledge/app.js"></script>
+    <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+<div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+<div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-links">
+        <a href="index.html"><i class="fas fa-home"></i><span>首页</span></a>
+        <a href="knowledge.html"><i class="fas fa-book-open"></i><span>AI知识</span></a>
+        <a href="tools.html"><i class="fas fa-tools"></i><span>AI工具</span></a>
+        <a href="news.html"><i class="fas fa-newspaper"></i><span>AI资源</span></a>
+        <a href="models.html"><i class="fas fa-brain"></i><span>AI模型</span></a>
+    </div>
+</div>
+</body>
+</html>

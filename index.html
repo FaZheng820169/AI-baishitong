@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <meta name="theme-color" content="#4F46E5">
+    <meta name="description" content="AI百事通 - 探索人工智能的无限可能">
+    <title>AI百事通 - 一站式AI资讯平台</title>
+</head>
+<body>
+    <nav class="huawei-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/><path d="M8 16s6-5 6-10a6 6 0 0 0-12 0c0 5 6 10 6 10"/><path d="M9 12l2 2 4-4"/>
+                    </svg>
+                </div>
+                <span>AI百事通</span>
+            </a>
+            <div class="nav-menu">
+                <a href="index.html" class="menu-item active">首页</a>
+                <a href="knowledge.html" class="menu-item ">AI知识</a>
+                <a href="tools.html" class="menu-item ">AI工具</a>
+                <a href="news.html" class="menu-item ">AI资源</a>
+                <a href="models.html" class="menu-item ">AI模型</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-primary">登录</button>
+                <button class="theme-btn" id="themeToggle"><i class="fas fa-moon"></i></button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+    <section class="hero-section">
+        <div class="hero-bg-pattern"></div>
+        <div class="hero-content">
+            <div class="hero-badge"><i class="fas fa-circle"></i> AI 一站式资讯平台</div>
+            <h1 class="hero-title">探索人工智能的<br><span>无限可能</span></h1>
+            <p class="hero-subtitle">汇聚全球最前沿的AI工具、模型与资讯，助您把握AI时代的每一个机遇</p>
+            <div class="hero-actions">
+                <a href="tools.html" class="hero-btn hero-btn-primary">开始探索 <i class="fas fa-arrow-right"></i></a>
+                <a href="knowledge.html" class="hero-btn hero-btn-secondary">了解更多</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item"><span class="stat-number">1,155+</span><span class="stat-label">AI资源</span></div>
+                <div class="stat-item"><span class="stat-number">10</span><span class="stat-label">分类</span></div>
+                <div class="stat-item"><span class="stat-number">1K+</span><span class="stat-label">每日更新</span></div>
+            </div>
+        </div>
+    </section>
+    <div class="main-content">
+        <section class="section">
+            <div class="section-header">
+                <span class="section-label">核心板块</span>
+                <h2 class="section-title">探索AI世界</h2>
+                <p class="section-subtitle">精选优质内容，助您全面了解人工智能</p>
+            </div>
+            <div class="knowledge-grid">
+                <a href="knowledge.html" class="knowledge-card">
+                    <div class="knowledge-icon"><i class="fas fa-book-open"></i></div>
+                    <span class="knowledge-tag">学习</span>
+                    <div class="knowledge-content">
+                        <h3>AI知识</h3>
+                        <p>系统学习AI知识，从入门到精通，涵盖机器学习、深度学习、大语言模型等核心内容</p>
+                    </div>
+                    <div class="knowledge-meta"><span><i class="fas fa-clock"></i> 30h+</span><span><i class="fas fa-book"></i> 100+教程</span></div>
+                </a>
+                <a href="tools.html" class="knowledge-card">
+                    <div class="knowledge-icon"><i class="fas fa-tools"></i></div>
+                    <span class="knowledge-tag">工具</span>
+                    <div class="knowledge-content">
+                        <h3>AI工具</h3>
+                        <p>500+精选AI工具推荐，涵盖图像生成、代码助手、数据分析等多种场景</p>
+                    </div>
+                    <div class="knowledge-meta"><span><i class="fas fa-star"></i> 热门</span><span><i class="fas fa-box-open"></i> 500+工具</span></div>
+                </a>
+                <a href="models.html" class="knowledge-card">
+                    <div class="knowledge-icon"><i class="fas fa-brain"></i></div>
+                    <span class="knowledge-tag">模型</span>
+                    <div class="knowledge-content">
+                        <h3>AI模型</h3>
+                        <p>最新AI模型集合，包括GPT、LLaMA、Stable Diffusion等热门模型</p>
+                    </div>
+                    <div class="knowledge-meta"><span><i class="fas fa-rocket"></i> 前沿</span><span><i class="fas fa-cpu"></i> 50+模型</span></div>
+                </a>
+                <a href="news.html" class="knowledge-card">
+                    <div class="knowledge-icon"><i class="fas fa-newspaper"></i></div>
+                    <span class="knowledge-tag">资讯</span>
+                    <div class="knowledge-content">
+                        <h3>AI资源</h3>
+                        <p>汇聚全球AI资源导航，算力平台、数据集、论文、社区等一网打尽</p>
+                    </div>
+                    <div class="knowledge-meta"><span><i class="fas fa-refresh"></i> 每日更新</span><span><i class="fas fa-globe"></i> 全球资源</span></div>
+                </a>
+                <a href="knowledge.html" class="knowledge-card">
+                    <div class="knowledge-icon"><i class="fas fa-code"></i></div>
+                    <span class="knowledge-tag">开发</span>
+                    <div class="knowledge-content">
+                        <h3>应用开发</h3>
+                        <p>学习大模型应用开发，掌握RAG、AI Agent、提示词工程等关键技术</p>
+                    </div>
+                    <div class="knowledge-meta"><span><i class="fas fa-code-branch"></i> 实战</span><span><i class="fas fa-book"></i> 20+案例</span></div>
+                </a>
+                <a href="knowledge.html" class="knowledge-card">
+                    <div class="knowledge-icon"><i class="fas fa-server"></i></div>
+                    <span class="knowledge-tag">部署</span>
+                    <div class="knowledge-content">
+                        <h3>模型部署</h3>
+                        <p>掌握模型部署和集成技术，支持云端、边缘和私有化部署方案</p>
+                    </div>
+                    <div class="knowledge-meta"><span><i class="fas fa-cloud"></i> 多平台</span><span><i class="fas fa-shield"></i> 安全</span></div>
+                </a>
+            </div>
+        </section>
+    </div>
+    <footer class="huawei-footer site-footer">
+        <div class="footer-container">
+            <div class="footer-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 16s6-5 6-10a6 6 0 0 0-12 0c0 5 6 10 6 10"/><path d="M9 12l2 2 4-4"/></svg>
+                <span>AI百事通</span>
+            </div>
+            <p class="footer-text">© 2026 AI百事通. 探索人工智能的无限可能.</p>
+        </div>
+    </footer>
+    <script src="scripts/core.js"></script>
+    <button class="back-to-top" id="backToTop" title="回到顶部"><i class="fas fa-arrow-up"></i></button>
+<div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+<div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-links">
+        <a href="index.html"><i class="fas fa-home"></i><span>首页</span></a>
+        <a href="knowledge.html"><i class="fas fa-book-open"></i><span>AI知识</span></a>
+        <a href="tools.html"><i class="fas fa-tools"></i><span>AI工具</span></a>
+        <a href="news.html"><i class="fas fa-newspaper"></i><span>AI资源</span></a>
+        <a href="models.html"><i class="fas fa-brain"></i><span>AI模型</span></a>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+User-agent: *
+Allow: /
+
+# 禁止爬虫访问用户个人页面
+Disallow: /profile.html
+Disallow: /login.html
+Disallow: /register.html
+
+# 禁止爬虫访问测试文件
+Disallow: /test-*.html
+Disallow: /simple-test.html
+Disallow: /test-render.html
+
+# 禁止爬虫访问脚本文件
+Disallow: /add-*.js
+Disallow: /fix-*.js
+Disallow: /check-*.js
+Disallow: /update-*.js
+Disallow: /clean-*.py
+
+# Sitemap位置
+Sitemap: https://ai-baisitong.com/sitemap.xml
+
+# 爬虫延迟（减少服务器压力）
+Crawl-delay: 1

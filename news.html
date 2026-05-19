@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <meta name="theme-color" content="#4F46E5">
+    <meta name="description" content="AI资源导航 - 汇聚全球500+优质AI资源">
+    <title>AI资源导航 - AI百事通</title>
+</head>
+<body>
+    <nav class="huawei-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 16s6-5 6-10a6 6 0 0 0-12 0c0 5 6 10 6 10"/><path d="M9 12l2 2 4-4"/></svg></div><span>AI百事通</span></a>
+            <div class="nav-menu">
+                <a href="index.html" class="menu-item">首页</a>
+                <a href="knowledge.html" class="menu-item">AI知识</a>
+                <a href="tools.html" class="menu-item">AI工具</a>
+                <a href="news.html" class="menu-item active">AI资源</a>
+                <a href="models.html" class="menu-item">AI模型</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-primary">登录</button>
+                <button class="theme-btn" id="themeToggle"><i class="fas fa-moon"></i></button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+    <section class="page-hero">
+        <div class="hero-bg-hex"></div>
+        <div class="page-hero-bg"><img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1920&q=80" alt="AI Resources"><div class="page-hero-overlay"></div></div>
+        <div class="page-hero-content"><h1>AI资源导航</h1><p>汇聚全球优质AI资源，算力、数据、模型、框架、应用全覆盖</p></div>
+    </section>
+    <main class="resources-main">
+        <aside class="resources-sidebar">
+            <div class="sidebar-header"><h2><i class="fas fa-filter"></i> 资源分类</h2></div>
+            <div class="category-list" id="categoryList"></div>
+        </aside>
+        <div class="resources-content">
+            <div class="search-section">
+                <div class="search-box"><i class="fas fa-search"></i><input type="text" id="resourceSearch" placeholder="搜索AI资源..."></div>
+                <div class="search-stats"><span id="resourceStats">共 0 个资源</span></div>
+            </div>
+            <div class="resource-grid" id="resourceGrid"></div>
+        </div>
+    </main>
+    <footer class="huawei-footer site-footer"><div class="footer-container"><div class="footer-logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 16s6-5 6-10a6 6 0 0 0-12 0c0 5 6 10 6 10"/><path d="M9 12l2 2 4-4"/></svg><span>AI百事通</span></div><p class="footer-text">© 2026 AI百事通. 探索人工智能的无限可能.</p></div></footer>
+    <script src="scripts/news-database.js"></script>
+    <script src="scripts/core.js"></script>
+    <script src="scripts/news-app.js"></script>
+    <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+<div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+<div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-links">
+        <a href="index.html"><i class="fas fa-home"></i><span>首页</span></a>
+        <a href="knowledge.html"><i class="fas fa-book-open"></i><span>AI知识</span></a>
+        <a href="tools.html"><i class="fas fa-tools"></i><span>AI工具</span></a>
+        <a href="news.html"><i class="fas fa-newspaper"></i><span>AI资源</span></a>
+        <a href="models.html"><i class="fas fa-brain"></i><span>AI模型</span></a>
+    </div>
+</div>
+</body>
+</html>
