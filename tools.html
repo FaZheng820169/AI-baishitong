@@ -1,10 +1,158 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>AI工具库 - AI百事通</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"><link rel="stylesheet" href="styles/main.css"></head><body>
-<nav class="nav"><div class="nav-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 16s6-5 6-10a6 6 0 0 0-12 0c0 5 6 10 6 10"/><path d="M9 12l2 2 4-4"/></svg><span>AI百事通</span></div><div class="nav-menu"><a href="index.html">首页</a><a href="knowledge.html">AI知识</a><a href="tools.html" class="active">AI工具</a><a href="news.html">AI资源</a><a href="models.html">AI模型</a></div><div class="nav-actions"><button class="theme-btn" id="themeToggle"><i class="fas fa-moon"></i></button><button class="mobile-btn" id="mobileMenuBtn"><span></span><span></span><span></span></button></div></nav>
-<main style="padding-top:var(--nav-h)"><section class="hero"><h1>AI工具库</h1><p>精选优质AI工具，覆盖全场景</p></section>
-<div class="content"><div class="filters" id="toolFilters"></div><div class="stats" id="toolStats"></div><div class="cards" id="toolGrid"></div></div></main>
-<footer class="footer">© 2026 AI百事通</footer>
-<script src="scripts/core.js" defer></script><script src="scripts/tools-database.js" defer></script>
-<script defer>(function(){var cats=['all','text','image','code','audio','video','productivity','design','chatbot'],labels=['全部','文本生成','图像创作','代码辅助','音频处理','视频制作','效率工具','设计工具','智能对话'],icons=['fa-star','fa-file-text','fa-image','fa-code','fa-headphones','fa-video','fa-rocket','fa-palette','fa-robot'];var f=document.getElementById('toolFilters'),g=document.getElementById('toolGrid'),s=document.getElementById('toolStats'),a='all';function r(c){var t=window.aiToolsDatabase||[],ft=c==='all'?t:t.filter(function(x){return x.categoryKey===c});s.innerHTML='<span>共 <strong>'+ft.length+'</strong> 个工具</span>';g.innerHTML=ft.map(function(x){return'<a href="'+(x.website||'#')+'" target="_blank" class="card"><div class="card-icon"><i class="fas '+x.icon+'"></i></div><span class="tag">'+x.category+'</span><h3>'+x.name+'</h3><p>'+(x.description||'')+'</p><div class="card-meta"><span><i class="fas fa-star"></i> '+x.rating+'</span><span>'+x.pricing+'</span></div></a>'}).join('')||'<p style="color:var(--text-tertiary);padding:var(--sp-8);text-align:center">暂无工具</p>'}f.innerHTML=cats.map(function(c,i){return'<button class="filter'+(c===a?' active':'')+'" data-c="'+c+'"><i class="fas '+icons[i]+'"></i> '+labels[i]+'</button>'}).join('');f.addEventListener('click',function(e){var b=e.target.closest('.filter');if(b){a=b.dataset.c;f.querySelectorAll('.filter').forEach(function(x){x.classList.toggle('active',x.dataset.c===a)});r(a)}});r('all')})()</script>
-<button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
-<div class="mobile-overlay" id="mobileOverlay"></div><div class="mobile-nav" id="mobileNav"><div class="mobile-nav-links"><a href="index.html"><i class="fas fa-home"></i><span>首页</span></a><a href="knowledge.html"><i class="fas fa-book-open"></i><span>AI知识</span></a><a href="tools.html" class="active"><i class="fas fa-tools"></i><span>AI工具</span></a><a href="news.html"><i class="fas fa-newspaper"></i><span>AI资源</span></a><a href="models.html"><i class="fas fa-brain"></i><span>AI模型</span></a></div></div>
-</body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI工具库 - AI百事通</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <i class="fas fa-brain"></i>
+        </div>
+        <span>AI百事通</span>
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">首页</a>
+        <a href="knowledge.html" class="nav-link">AI知识</a>
+        <a href="news.html" class="nav-link">AI资源</a>
+        <a href="tools.html" class="nav-link active">AI工具</a>
+        <a href="models.html" class="nav-link">AI模型</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" title="切换主题">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" title="菜单">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <h1 class="page-title">AI工具库</h1>
+      <p class="page-description">精选优质AI工具，覆盖全场景</p>
+    </div>
+  </section>
+
+  <section class="page-content">
+    <div class="container">
+      <div class="filter-group" id="toolFilters"></div>
+      <div class="stats-grid" id="toolStats"></div>
+      <div class="grid grid-auto" id="toolGrid"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p class="footer-text">© 2026 AI百事通. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" title="回到顶部">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link">
+        <i class="fas fa-home"></i>
+        <span>首页</span>
+      </a>
+      <a href="knowledge.html" class="mobile-nav-link">
+        <i class="fas fa-book-open"></i>
+        <span>AI知识</span>
+      </a>
+      <a href="tools.html" class="mobile-nav-link active">
+        <i class="fas fa-tools"></i>
+        <span>AI工具</span>
+      </a>
+      <a href="news.html" class="mobile-nav-link">
+        <i class="fas fa-newspaper"></i>
+        <span>AI资源</span>
+      </a>
+      <a href="models.html" class="mobile-nav-link">
+        <i class="fas fa-brain"></i>
+        <span>AI模型</span>
+      </a>
+    </div>
+  </div>
+
+  <script src="scripts/core.js" defer></script>
+  <script src="scripts/tools-database.js" defer></script>
+  <script defer>
+  (function(){
+    var categories = ['all','text','image','code','audio','video','productivity','design','chatbot'];
+    var categoryLabels = ['全部','文本生成','图像创作','代码辅助','音频处理','视频制作','效率工具','设计工具','智能对话'];
+    var categoryIcons = ['fa-star','fa-file-text','fa-image','fa-code','fa-headphones','fa-video','fa-rocket','fa-palette','fa-robot'];
+    var filtersEl = document.getElementById('toolFilters');
+    var gridEl = document.getElementById('toolGrid');
+    var statsEl = document.getElementById('toolStats');
+    var activeCategory = 'all';
+
+    function renderTools(category) {
+      var tools = window.aiToolsDatabase || [];
+      var filteredTools = category === 'all' ? tools : tools.filter(function(t) {
+        return t.categoryKey === category;
+      });
+      
+      statsEl.innerHTML = '<div class="stat-card"><div class="stat-value">' + filteredTools.length + '</div><div class="stat-label">可用工具</div></div>';
+      
+      if (filteredTools.length === 0) {
+        gridEl.innerHTML = '<p style="text-align:center;padding:64px;color:var(--text-tertiary);grid-column:1/-1">暂无工具</p>';
+        return;
+      }
+      
+      gridEl.innerHTML = filteredTools.map(function(tool) {
+        var cardHtml = '<a href="' + (tool.website || '#') + '" target="_blank" class="card">';
+        cardHtml += '<div class="card-icon"><i class="fas ' + (tool.icon || 'fa-tools') + '"></i></div>';
+        cardHtml += '<span class="tag">' + (tool.category || '') + '</span>';
+        cardHtml += '<h3 class="card-title">' + tool.name + '</h3>';
+        cardHtml += '<p class="card-description">' + (tool.description || '') + '</p>';
+        cardHtml += '<div class="card-meta">';
+        if (tool.rating) {
+          cardHtml += '<span><i class="fas fa-star"></i> ' + tool.rating + '</span>';
+        }
+        if (tool.pricing) {
+          cardHtml += '<span>' + tool.pricing + '</span>';
+        }
+        cardHtml += '</div>';
+        cardHtml += '</a>';
+        return cardHtml;
+      }).join('');
+    }
+
+    function renderFilters() {
+      filtersEl.innerHTML = categories.map(function(c, i) {
+        return '<button class="filter-btn' + (c === activeCategory ? ' active' : '') + '" data-category="' + c + '">' +
+          '<i class="fas ' + categoryIcons[i] + '"></i> ' + categoryLabels[i] +
+          '</button>';
+      }).join('');
+    }
+
+    filtersEl.addEventListener('click', function(e) {
+      var btn = e.target.closest('.filter-btn');
+      if (btn && btn.dataset.category) {
+        activeCategory = btn.dataset.category;
+        filtersEl.querySelectorAll('.filter-btn').forEach(function(b) {
+          b.classList.toggle('active', b.dataset.category === activeCategory);
+        });
+        renderTools(activeCategory);
+      }
+    });
+
+    renderFilters();
+    renderTools('all');
+  })();
+  </script>
+</body>
+</html>

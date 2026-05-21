@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 知识库 - AI百事通</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles/main.css">
+  <style>
+    :root {
+      --sidebar-width: 280px;
+      --primary-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+      --text-muted: #6b7280;
+      --accent-color: #0ea5e9;
+      --header-height: 64px;
+    }
+
+    .knowledge-container {
+      display: flex;
+      min-height: calc(100vh - var(--header-height));
+      padding-top: var(--header-height);
+      background: var(--bg-secondary);
+    }
+
+    .knowledge-sidebar {
+      width: var(--sidebar-width);
+      flex-shrink: 0;
+      background: var(--bg-primary);
+      border-right: 1px solid var(--border-color);
+      overflow: hidden;
+      position: fixed;
+      left: 0;
+      top: var(--header-height);
+      bottom: 0;
+      z-index: 99;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 2px 0 12px rgba(0,0,0,0.06);
+    }
+
+    .sidebar-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 24px 20px 12px;
+      border-bottom: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+
+    .chapter-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .chapter-item {
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: center;
+      padding: 14px 20px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: all 0.2s ease;
+      gap: 10px;
+    }
+
+    .chapter-header:hover {
+      background: var(--bg-secondary);
+    }
+
+    .chapter-header i:first-child {
+      color: var(--primary-color);
+      width: 20px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .chapter-name {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .chapter-toggle {
+      font-size: 12px;
+      transition: transform 0.2s ease;
+      color: var(--text-tertiary);
+    }
+
+    .chapter-item.expanded .chapter-toggle {
+      transform: rotate(90deg);
+    }
+
+    .section-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: none;
+      background: var(--bg-secondary);
+    }
+
+    .chapter-item.expanded .section-list {
+      display: block;
+    }
+
+    .section-item {
+      padding: 12px 20px 12px 54px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border-left: 3px solid transparent;
+      margin-left: 0;
+    }
+
+    .section-item:hover {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+
+    .section-item.active {
+      background: rgba(99, 102, 241, 0.1);
+      color: var(--primary-color);
+      border-left-color: var(--primary-color);
+      font-weight: 500;
+    }
+
+    .knowledge-main {
+      flex: 1;
+      min-width: 0;
+      margin-left: var(--sidebar-width);
+      background: var(--bg-secondary);
+      min-height: calc(100vh - var(--header-height));
+    }
+
+    .main-content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 32px;
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+      animation: fadeInUp 0.4s ease-out;
+    }
+
+    .section-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .keyword-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .keyword-tag {
+      font-size: 12px;
+      padding: 5px 12px;
+      background: var(--bg-tertiary);
+      color: var(--text-tertiary);
+      border-radius: 12px;
+    }
+
+    .content-block {
+      background: var(--bg-primary);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      animation: fadeInUp 0.4s ease-out;
+    }
+
+    .block-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+
+    .block-icon {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary-gradient);
+      border-radius: 12px;
+      color: white;
+      font-size: 18px;
+    }
+
+    .block-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .concept-text {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .why-important {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(139, 92, 246, 0.08));
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      border-left: 3px solid var(--primary-color);
+    }
+
+    .why-important-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .why-important-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .one-sentence {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.08), rgba(59, 130, 246, 0.08));
+      border-radius: 12px;
+      padding: 16px 20px;
+      border-left: 3px solid var(--accent-color, #0ea5e9);
+    }
+
+    .one-sentence-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-color, #0ea5e9);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .one-sentence-text {
+      font-size: 15px;
+      color: var(--text-primary);
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .video-card {
+      background: var(--bg-secondary);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+
+    .video-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+      border-color: var(--primary-color);
+    }
+
+    .video-thumbnail {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .video-thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .video-play-icon {
+      position: absolute;
+      width: 56px;
+      height: 56px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: #0f172a;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+
+    .video-card:hover .video-play-icon {
+      background: var(--primary-gradient);
+      color: white;
+      transform: scale(1.1);
+    }
+
+    .video-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(0,0,0,0.7);
+      color: white;
+    }
+
+    .video-badge.recommended {
+      background: var(--primary-gradient);
+    }
+
+    .video-info {
+      padding: 14px;
+    }
+
+    .video-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .video-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .video-platform {
+      font-size: 12px;
+      padding: 4px 8px;
+      background: var(--bg-tertiary);
+      color: var(--text-tertiary);
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .video-duration {
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    .video-desc {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      line-height: 1.5;
+    }
+
+    .resources-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .resource-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      background: var(--bg-secondary);
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .resource-item:hover {
+      background: var(--bg-tertiary);
+      transform: translateX(4px);
+      border-color: var(--primary-color);
+    }
+
+    .resource-icon {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary-gradient);
+      border-radius: 12px;
+      color: white;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .resource-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .resource-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .resource-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .resource-arrow {
+      font-size: 16px;
+      color: var(--text-tertiary);
+      transition: transform 0.2s ease;
+    }
+
+    .resource-item:hover .resource-arrow {
+      transform: translateX(4px);
+      color: var(--primary-color);
+    }
+
+    .mobile-sidebar-toggle {
+      display: none;
+      position: fixed;
+      top: calc(var(--header-height) + 16px);
+      left: 16px;
+      z-index: 100;
+      padding: 12px 16px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 98;
+      backdrop-filter: blur(4px);
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 1024px) {
+      .knowledge-sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.35s ease;
+        box-shadow: 10px 0 40px rgba(0,0,0,0.2);
+      }
+
+      .knowledge-sidebar.open {
+        transform: translateX(0);
+      }
+
+      .knowledge-main {
+        margin-left: 0;
+      }
+
+      .mobile-sidebar-toggle {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .sidebar-overlay.active {
+        display: block;
+      }
+
+      .videos-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .main-content {
+        padding: 24px 16px;
+      }
+
+      .section-title {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <i class="fas fa-brain"></i>
+        </div>
+        <span>AI百事通</span>
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">首页</a>
+        <a href="knowledge.html" class="nav-link active">AI知识</a>
+        <a href="tools.html" class="nav-link">AI工具</a>
+        <a href="news.html" class="nav-link">AI资源</a>
+        <a href="models.html" class="nav-link">AI模型</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" title="切换主题">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" title="菜单">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="knowledge-container">
+    <button class="mobile-sidebar-toggle" id="sidebarToggle">
+      <i class="fas fa-bars"></i>
+      <span>目录</span>
+    </button>
+
+    <aside class="knowledge-sidebar" id="knowledgeSidebar">
+      <div class="sidebar-title">知识目录</div>
+      <ul class="chapter-list" id="chapterList"></ul>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="knowledge-main">
+      <div class="main-content" id="mainContent"></div>
+    </main>
+  </div>
+
+  <button class="back-to-top" id="backToTop" title="回到顶部">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link">
+        <i class="fas fa-home"></i>
+        <span>首页</span>
+      </a>
+      <a href="knowledge.html" class="mobile-nav-link active">
+        <i class="fas fa-book-open"></i>
+        <span>AI知识</span>
+      </a>
+      <a href="tools.html" class="mobile-nav-link">
+        <i class="fas fa-tools"></i>
+        <span>AI工具</span>
+      </a>
+      <a href="news.html" class="mobile-nav-link">
+        <i class="fas fa-newspaper"></i>
+        <span>AI资源</span>
+      </a>
+      <a href="models.html" class="mobile-nav-link">
+        <i class="fas fa-brain"></i>
+        <span>AI模型</span>
+      </a>
+    </div>
+  </div>
+
+  <script src="scripts/core.js"></script>
+  <script src="knowledge/data/NewKnowledgeData.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const data = window.NewKnowledgeData;
+      const chapterList = document.getElementById('chapterList');
+      const mainContent = document.getElementById('mainContent');
+      const sidebar = document.getElementById('knowledgeSidebar');
+      const sidebarToggle = document.getElementById('sidebarToggle');
+      const sidebarOverlay = document.getElementById('sidebarOverlay');
+      
+      let activeSectionId = null;
+
+      function renderSidebar() {
+        let html = '';
+        data.chapters.forEach((chapter, idx) => {
+          const isExpanded = idx === 0;
+          html += `<li class="chapter-item ${isExpanded ? 'expanded' : ''}">`;
+          html += `<div class="chapter-header" data-chapter="${chapter.id}">`;
+          html += `<i class="fas ${chapter.icon}"></i>`;
+          html += `<span class="chapter-name">${chapter.title}</span>`;
+          html += `<i class="fas fa-chevron-right chapter-toggle"></i>`;
+          html += `</div>`;
+          html += `<ul class="section-list">`;
+          chapter.sections.forEach(section => {
+            html += `<li class="section-item" data-section="${section.id}">${section.title}</li>`;
+          });
+          html += `</ul></li>`;
+        });
+        chapterList.innerHTML = html;
+        
+        document.querySelectorAll('.chapter-header').forEach(header => {
+          header.addEventListener('click', () => {
+            const item = header.closest('.chapter-item');
+            item.classList.toggle('expanded');
+          });
+        });
+
+        document.querySelectorAll('.section-item').forEach(item => {
+          item.addEventListener('click', () => {
+            const sectionId = item.getAttribute('data-section');
+            showSection(sectionId);
+            sidebar.classList.remove('open');
+            sidebarOverlay.classList.remove('active');
+          });
+        });
+      }
+
+      function showSection(sectionId) {
+        let targetSection = null;
+        for (const chapter of data.chapters) {
+          for (const section of chapter.sections) {
+            if (section.id === sectionId) {
+              targetSection = section;
+              break;
+            }
+          }
+          if (targetSection) break;
+        }
+
+        if (!targetSection) return;
+        activeSectionId = sectionId;
+
+        document.querySelectorAll('.section-item').forEach(item => {
+          item.classList.toggle('active', item.getAttribute('data-section') === sectionId);
+        });
+
+        let html = '';
+        html += `<div class="section-header">`;
+        html += `<h1 class="section-title">${targetSection.title}</h1>`;
+        if (targetSection.keywords && targetSection.keywords.length > 0) {
+          html += `<div class="keyword-tags">`;
+          targetSection.keywords.forEach(kw => {
+            html += `<span class="keyword-tag">#${kw}</span>`;
+          });
+          html += `</div>`;
+        }
+        html += `</div>`;
+
+        if (targetSection.coreConcept) {
+          html += `<div class="content-block">`;
+          html += `<div class="block-header">`;
+          html += `<div class="block-icon"><i class="fas fa-lightbulb"></i></div>`;
+          html += `<h2 class="block-title">核心概念</h2>`;
+          html += `</div>`;
+          html += `<p class="concept-text">${targetSection.coreConcept.text}</p>`;
+          if (targetSection.coreConcept.whyImportant) {
+            html += `<div class="why-important">`;
+            html += `<div class="why-important-title"><i class="fas fa-star"></i> 为什么重要？</div>`;
+            html += `<p class="why-important-text">${targetSection.coreConcept.whyImportant}</p>`;
+            html += `</div>`;
+          }
+          if (targetSection.coreConcept.oneSentence) {
+            html += `<div class="one-sentence">`;
+            html += `<div class="one-sentence-title"><i class="fas fa-bolt"></i> 一句话总结</div>`;
+            html += `<p class="one-sentence-text">${targetSection.coreConcept.oneSentence}</p>`;
+            html += `</div>`;
+          }
+          html += `</div>`;
+        }
+
+        if (targetSection.videos && targetSection.videos.length > 0) {
+          html += `<div class="content-block">`;
+          html += `<div class="block-header">`;
+          html += `<div class="block-icon"><i class="fas fa-play-circle"></i></div>`;
+          html += `<h2 class="block-title">视频学习</h2>`;
+          html += `</div>`;
+          html += `<div class="videos-grid">`;
+          targetSection.videos.forEach(video => {
+            html += `<a href="${video.url}" target="_blank" class="video-card">`;
+            html += `<div class="video-thumbnail">`;
+            if (video.thumbnail) {
+              html += `<img src="${video.thumbnail}" alt="${video.title}">`;
+            }
+            html += `<div class="video-play-icon"><i class="fas fa-play"></i></div>`;
+            if (video.recommended) {
+              html += `<div class="video-badge recommended">推荐</div>`;
+            }
+            if (video.duration) {
+              html += `<div class="video-badge" style="right:auto;left:10px;">${video.duration}</div>`;
+            }
+            html += `</div>`;
+            html += `<div class="video-info">`;
+            html += `<h3 class="video-title">${video.title}</h3>`;
+            html += `<div class="video-meta">`;
+            html += `<span class="video-platform">${video.platform === 'bilibili' ? 'Bilibili' : 'YouTube'}</span>`;
+            html += `</div>`;
+            if (video.description) {
+              html += `<p class="video-desc">${video.description}</p>`;
+            }
+            html += `</div></a>`;
+          });
+          html += `</div></div>`;
+        }
+
+        if (targetSection.resources && targetSection.resources.length > 0) {
+          html += `<div class="content-block">`;
+          html += `<div class="block-header">`;
+          html += `<div class="block-icon"><i class="fas fa-bookmark"></i></div>`;
+          html += `<h2 class="block-title">拓展资源</h2>`;
+          html += `</div>`;
+          html += `<div class="resources-list">`;
+          targetSection.resources.forEach(res => {
+            let icon = 'fa-external-link-alt';
+            if (res.type === 'docs') icon = 'fa-file-alt';
+            if (res.type === 'paper') icon = 'fa-scroll';
+            if (res.type === 'tutorial') icon = 'fa-graduation-cap';
+            if (res.type === 'repo') icon = 'fa-code-branch';
+            if (res.type === 'book') icon = 'fa-book';
+            html += `<a href="${res.url}" target="_blank" class="resource-item">`;
+            html += `<div class="resource-icon"><i class="fas ${icon}"></i></div>`;
+            html += `<div class="resource-info">`;
+            html += `<h3 class="resource-title">${res.title}</h3>`;
+            if (res.description) {
+              html += `<p class="resource-desc">${res.description}</p>`;
+            }
+            html += `</div>`;
+            html += `<div class="resource-arrow"><i class="fas fa-arrow-right"></i></div>`;
+            html += `</a>`;
+          });
+          html += `</div></div>`;
+        }
+
+        mainContent.innerHTML = html;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      renderSidebar();
+      
+      if (data.chapters.length > 0 && data.chapters[0].sections.length > 0) {
+        showSection(data.chapters[0].sections[0].id);
+      }
+
+      sidebarToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('open');
+        sidebarOverlay.classList.toggle('active');
+      });
+
+      sidebarOverlay.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+        sidebarOverlay.classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>

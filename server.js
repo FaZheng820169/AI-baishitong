@@ -1,17 +1,11 @@
-/**
- * 简单的Node.js HTTP服务器
- * 华为软件工程标准：可靠性、跨平台兼容性
- */
-
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const url = require('url');
 
-const port = 8000;
+const port = 3000;
 const rootDir = __dirname;
 
-// MIME类型映射
 const mimeTypes = {
     '.html': 'text/html',
     '.css': 'text/css',
@@ -36,62 +30,72 @@ function getMimeType(filePath) {
 }
 
 const server = http.createServer((req, res) => {
+    const timestamp = new Date().toISOString();
+    console.log(`[${timestamp}] ${req.method} ${req.url}`);
+    
     try {
         const parsedUrl = url.parse(req.url);
-        let pathname = path.join(rootDir, parsedUrl.pathname);
+        let pathname = decodeURIComponent(parsedUrl.pathname);
         
-        // 默认文件
+        if (pathname.includes('..')) {
+            console.log(`[${timestamp}] 🔒 拒绝访问: 路径遍历攻击`);
+            res.statusCode = 403;
+            res.end('Forbidden');
+            return;
+        }
+        
+        pathname = path.join(rootDir, pathname);
+        
         if (pathname.endsWith('/')) {
             pathname += 'index.html';
         }
         
-        // 读取文件
-        fs.readFile(pathname, (err, data) => {
-            if (err) {
-                if (err.code === 'ENOENT') {
-                    res.statusCode = 404;
-                    res.setHeader('Content-Type', 'text/html');
-                    res.end('<h1>404 Not Found</h1>', 'utf8');
-                    console.log(`[Server] 404: ${pathname}`);
-                } else {
+        console.log(`[${timestamp}] 📂 尝试读取: ${pathname}`);
+        
+        fs.stat(pathname, (statErr, stats) => {
+            if (statErr) {
+                console.log(`[${timestamp}] ❌ 文件不存在: ${pathname}`);
+                res.statusCode = 404;
+                res.setHeader('Content-Type', 'text/html');
+                res.end('<h1>404 Not Found</h1>');
+                return;
+            }
+            
+            if (stats.isDirectory()) {
+                pathname = path.join(pathname, 'index.html');
+            }
+            
+            fs.readFile(pathname, (readErr, data) => {
+                if (readErr) {
+                    console.log(`[${timestamp}] ❌ 读取失败: ${readErr.message}`);
                     res.statusCode = 500;
                     res.setHeader('Content-Type', 'text/html');
-                    res.end('<h1>500 Internal Server Error</h1>', 'utf8');
-                    console.error(`[Server] 500: ${pathname}`, err);
+                    res.end(`<h1>500 Error: ${readErr.message}</h1>`);
+                    return;
                 }
-            } else {
+                
                 const mimeType = getMimeType(pathname);
                 res.setHeader('Content-Type', mimeType);
-                res.end(data, 'utf8');
-                console.log(`[Server] 200: ${pathname}`);
-            }
+                res.setHeader('Content-Length', data.length);
+                res.end(data);
+                console.log(`[${timestamp}] ✅ 成功: ${pathname} (${data.length} bytes)`);
+            });
         });
     } catch (e) {
-        console.error('[Server] Error:', e);
+        console.log(`[${timestamp}] 💥 异常: ${e.message}`);
         res.statusCode = 500;
-        res.end('Internal Server Error', 'utf8');
+        res.end('Internal Server Error');
     }
 });
 
 server.listen(port, () => {
-    console.log(`✅ 服务器运行在 http://localhost:${port}/`);
-    console.log(`📁 服务目录: ${rootDir}`);
+    console.log(`✅ 服务器启动成功`);
+    console.log(`📍 地址: http://localhost:${port}/`);
+    console.log(`📁 目录: ${rootDir}`);
+    console.log('-----------------------------------');
 });
 
 server.on('error', (err) => {
-    if (err.code === 'EADDRINUSE') {
-        console.error(`❌ 端口 ${port} 已被占用，请更换端口或停止现有服务`);
-    } else {
-        console.error('❌ 服务器错误:', err);
-    }
+    console.error(`❌ 服务器错误: ${err.message}`);
     process.exit(1);
-});
-
-// 优雅退出
-process.on('SIGINT', () => {
-    console.log('\n🛑 正在关闭服务器...');
-    server.close(() => {
-        console.log('✅ 服务器已关闭');
-        process.exit(0);
-    });
 });
